@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kwamandla Shisa Nyama | Premium Fire-Grill • Workshop Durban</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050201;
+      color: #F7EFE6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #E35F21;
+      color: white;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1c0f08; }
+    ::-webkit-scrollbar-thumb { background: #E35F21; border-radius: 20px; }
+
+    /* moving ticker */
+    .ticker-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #000000dd;
+      backdrop-filter: blur(12px);
+      z-index: 1001;
+      padding: 8px 0;
+      border-bottom: 1px solid #ff6a2e;
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 2px 15px rgba(227,95,33,0.3);
+    }
+    .ticker {
+      display: inline-block;
+      animation: scrollTicker 22s linear infinite;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+    .ticker span { margin: 0 2rem; color: #FFD8B0; }
+    .ticker i { margin: 0 0.5rem; color: #ff6a2e; text-shadow: 0 0 5px #ff3c00; }
+    @keyframes scrollTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* navbar premium */
+    .navbar {
+      position: sticky;
+      top: 38px;
+      z-index: 1000;
+      background: rgba(3, 2, 1, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(227, 95, 33, 0.6);
+      padding: 0.8rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff8233;
+      box-shadow: 0 0 8px #ff5e1a;
+      background: #1a0f08;
+    }
+    .logo-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #ffffff, #FFC8A2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: #FFF0E6;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a:hover { color: #FF7E2E; text-shadow: 0 0 6px #ff5e1a; transform: translateY(-2px); }
+    .burger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: #ff9f60;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .burger:hover { color: #ff7e2e; transform: scale(1.05); }
+    
+    /* Mobile menu - slides from LEFT (as requested "menu a lil bit to the left") */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 75%;
+      max-width: 320px;
+      height: 100vh;
+      background: #0a0502f2;
+      backdrop-filter: blur(24px);
+      z-index: 2000;
+      transition: 0.3s ease-in-out;
+      padding: 5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      border-right: 2px solid #E35F21;
+      box-shadow: 5px 0 25px rgba(0,0,0,0.5);
+    }
+    .mobile-nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border-bottom: 1px solid #ff8233;
+      padding: 0.6rem 0;
+      transition: 0.2s;
+      width: fit-content;
+    }
+    .mobile-nav a:hover { color: #ff9f60; transform: translateX(8px); }
+    .close-mobile {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: #ff7b32;
+      cursor: pointer;
+    }
+    .mobile-nav.open { left: 0; }
+
+    /* hero section with flames */
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/hero/hero-grill-bg.jpeg');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.4) contrast(1.15);
+      z-index: 0;
+    }
+    .dynamic-flames {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(0deg, #ff2e00cc, #ff6a1a99, transparent);
+      mask-image: linear-gradient(to top, black, transparent);
+      -webkit-mask-image: linear-gradient(to top, black, transparent);
+      opacity: 0.8;
+      z-index: 1;
+      pointer-events: none;
+      animation: fireDance 1.8s infinite alternate;
+    }
+    @keyframes fireDance {
+      0% { opacity: 0.6; background: linear-gradient(0deg, #ff3c00, #ff9f4a, transparent);}
+      100% { opacity: 1; background: linear-gradient(0deg, #ff6a1a, #ffbb66, transparent);}
+    }
+    .hero-content { position: relative; z-index: 3; max-width: 1000px; padding: 2rem; }
+    .hero h1 {
+      font-size: 4.2rem; font-weight: 900; background: linear-gradient(135deg, #FFF6EA, #FFAD70, #FF4D00);
+      -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -1px;
+    }
+    .location-badge {
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); display: inline-block; padding: 8px 28px;
+      border-radius: 60px; margin-bottom: 1.5rem; border: 1px solid #ff8233; font-weight: 500;
+    }
+    .hero p { font-size: 1.35rem; margin-bottom: 2rem; color: #FFEFE2; text-shadow: 0 2px 5px black; }
+    .btn-group { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 34px; border-radius: 60px; font-weight: 800; text-decoration: none; transition: 0.25s;
+      display: inline-flex; align-items: center; gap: 12px; letter-spacing: 0.5px;
+    }
+    .btn-primary { background: linear-gradient(95deg, #E35F21, #FF4D0D); color: white; box-shadow: 0 6px 18px #ff4d0d80; }
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 15px 28px #ff4d0d; }
+    .btn-outline { border: 2px solid #ff8233; background: rgba(0,0,0,0.6); color: #FFD3B0; backdrop-filter: blur(4px); }
+    .btn-outline:hover { background: #E35F21; color: white; transform: translateY(-3px); }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 2rem; }
+    section { margin-bottom: 6rem; }
+    .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.8s ease; }
+    .fade-up.appear { opacity: 1; transform: translateY(0); }
+
+    /* about section paragraphs */
+    .about-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center;
+    }
+    .about-text p {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 1.3rem;
+      color: #f2e4d8;
+    }
+    .about-image {
+      height: 440px; background-image: url('images/about/about-grill.png'); background-size: cover;
+      border-radius: 38px; box-shadow: 0 28px 35px -12px black; border: 1px solid #ff8233;
+      transition: 0.3s;
+    }
+    .about-image:hover { transform: scale(1.02); border-color: #ff4d0d; }
+
+    /* menu */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2.2rem; margin-top: 2.5rem; }
+    .card {
+      background: #120c08; border-radius: 32px; overflow: hidden; transition: all 0.35s;
+      border: 1px solid #2e221b; box-shadow: 0 15px 25px -12px black;
+    }
+    .card:hover { transform: translateY(-10px); border-color: #E35F21; box-shadow: 0 30px 35px -12px #e35f2160; }
+    .card-img { height: 210px; background-size: cover; background-position: center; }
+    .card-content { padding: 1.6rem; }
+    .price { font-size: 2rem; font-weight: 800; color: #FF884D; margin: 8px 0; }
+    .most-popular {
+      background: #E35F21; color: white; font-size: 0.7rem; font-weight: 800; padding: 4px 12px;
+      border-radius: 50px; display: inline-block; margin-bottom: 10px; letter-spacing: 1px;
+    }
+    .feature-item {
+      background: #110b07; border-radius: 36px; padding: 2rem; text-align: center;
+      border-bottom: 4px solid #E35F21; transition: 0.25s;
+    }
+    .feature-item i { font-size: 3rem; color: #ff7940; margin-bottom: 1rem; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.3rem; margin-top: 2rem;
+    }
+    .gallery-img {
+      aspect-ratio: 1 / 0.9; background-size: cover; border-radius: 28px; transition: 0.25s;
+      border: 1px solid #3c2b20; cursor: pointer;
+    }
+    .gallery-img:hover { transform: scale(1.02); border-color: #ff8233; box-shadow: 0 0 12px #ff5e1a; }
+
+    /* testimonials fixed stars */
+    .testimonial-card {
+      background: #110b07; border-radius: 32px; padding: 1.8rem; text-align: center;
+      border: 1px solid #2e221b; transition: 0.2s;
+    }
+    .stars {
+      color: #FFB347;
+      font-size: 1.5rem;
+      letter-spacing: 5px;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+    .stars i { margin: 0 2px; }
+
+    .contact-flex {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+      background: linear-gradient(135deg, #0f0905, #080402); border-radius: 48px;
+      padding: 2.5rem; border: 1px solid #3f2c1d;
+    }
+    .hours-box { background: rgba(227,95,33,0.15); padding: 1.2rem 2rem; border-radius: 32px; border-left: 5px solid #ff8233; }
+    
+    /* PREMIUM FOOTER */
+    .premium-footer {
+      background: #020100;
+      position: relative;
+      border-top: 1px solid #ff8233;
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .footer-flame {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: linear-gradient(90deg, transparent, #ff5e1a, #ffbc6e, #ff5e1a, transparent);
+      filter: blur(8px);
+      opacity: 0.7;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .footer-brand { text-align: left; }
+    .footer-brand h3 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #fff, #FFB07C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .footer-hours p, .footer-contact p { margin: 6px 0; font-size: 0.9rem; }
+    .social-icons a {
+      color: #ffb37c; margin: 0 8px; font-size: 1.5rem; transition: 0.2s; display: inline-block;
+    }
+    .social-icons a:hover { color: #ff4d0d; transform: translateY(-3px); text-shadow: 0 0 8px #ff3c00; }
+    .copyright { text-align: center; margin-top: 2rem; font-size: 0.75rem; border-top: 1px solid #2a1d14; padding-top: 1.5rem; }
+
+    /* WhatsApp premium button */
+    .whatsapp-premium {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      border-radius: 60px;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      z-index: 1100;
+      text-decoration: none;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: 0.25s;
+      backdrop-filter: blur(4px);
+      animation: pulse-ring 1.8s infinite;
+    }
+    .whatsapp-premium i { font-size: 1.7rem; }
+    .whatsapp-premium span { letter-spacing: 0.5px; }
+    .whatsapp-premium:hover { transform: scale(1.05); background: #20b859; box-shadow: 0 0 20px #25d366aa; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* ===== MOBILE STYLES: burger on RIGHT, menu slides from LEFT ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.8rem 1.2rem;
+        top: 36px;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .logo-container {
+        flex: 1;
+      }
+      .logo-text {
+        font-size: 0.95rem;
+      }
+      .logo-img {
+        width: 42px;
+        height: 42px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .burger {
+        display: block;
+        order: 2;      /* pushes burger to the right */
+        margin-left: auto;
+      }
+      /* mobile nav stays left (as requested) */
+      .mobile-nav {
+        left: -100%;
+        width: 75%;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .btn-group .btn {
+        width: 85%;
+        justify-content: center;
+        margin: 0 auto;
+      }
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .about-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .about-image {
+        height: 280px;
+      }
+      .contact-flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .premium-footer .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-brand {
+        text-align: center;
+      }
+      .whatsapp-premium {
+        padding: 10px 18px;
+        bottom: 20px;
+        right: 20px;
+        gap: 8px;
+      }
+      .whatsapp-premium span {
+        font-size: 0.85rem;
+      }
+      .gallery-grid {
+        gap: 1rem;
+      }
+      .container {
+        padding: 1rem;
+      }
+      section {
+        margin-bottom: 3rem;
+      }
+    }
+    @media (min-width: 769px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated ticker -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span><i class="fas fa-fire"></i> FRESHLY PREPARED <i class="fas fa-fire"></i></span>
+    <span><i class="fas fa-drumstick-bite"></i> PREMIUM QUALITY MEAT <i class="fas fa-drumstick-bite"></i></span>
+    <span><i class="fas fa-star"></i> GREAT TASTE EVERY TIME <i class="fas fa-star"></i></span>
+    <span><i class="fas fa-fire"></i> FLAME GRILLED PERFECTION <i class="fas fa-fire"></i></span>
+    <span><i class="fas fa-drumstick-bite"></i> PREMIUM QUALITY MEAT <i class="fas fa-drumstick-bite"></i></span>
+    <span><i class="fas fa-star"></i> GREAT TASTE EVERY TIME <i class="fas fa-star"></i></span>
+  </div>
+</div>
+
+<!-- Navbar: burger on right side for mobile -->
+<div class="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="Kwamandla Logo" class="logo-img" onerror="this.src='https://placehold.co/52x52/1a0f08/ff8233?text=K'">
+    <span class="logo-text">KWAMANDLA SHISA NYAMA</span>
+  </div>
+  <div class="nav-links">
+    <a href="#home">Home</a><a href="#about">Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Order</a>
+  </div>
+  <button class="burger" id="burgerBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+</div>
+
+<!-- Mobile Menu - slides from left side -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-mobile" id="closeMobile"><i class="fas fa-times"></i></button>
+  <a href="#home" class="mobile-link">🏠 Home</a>
+  <a href="#about" class="mobile-link">🔥 Story</a>
+  <a href="#menu" class="mobile-link">🍖 Menu</a>
+  <a href="#gallery" class="mobile-link">📸 Gallery</a>
+  <a href="#contact" class="mobile-link">📞 Order</a>
+</div>
+
+<!-- Hero section -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="dynamic-flames"></div>
+  <div class="hero-content fade-up">
+    <div class="location-badge"><i class="fas fa-map-marker-alt"></i> WORKSHOP DURBAN CBD • FIRE & FLAVOUR</div>
+    <h1>KWAMANDLA SHISA NYAMA</h1>
+    <p>Fresh flame-grilled meat, wors & authentic kasi platters, prepared daily with bold local flavour.</p>
+    <div class="btn-group">
+      <a href="https://wa.me/27765049323?text=I%20want%20to%20order%20the%20best%20shisa%20nyama!" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> ORDER ON WHATSAPP</a>
+      <a href="#menu" class="btn btn-outline"><i class="fas fa-utensils"></i> EXPLORE MENU</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <!-- About section: multiple paragraphs -->
+  <section id="about" class="fade-up">
+    <h2 style="font-size: 2.3rem; border-left: 6px solid #E35F21; padding-left: 1.2rem;">Authentic Kasi Grill Experience</h2>
+    <div class="about-wrapper">
+      <div class="about-text">
+        <p>At Kwamandla Shisa Nyama, we serve delicious grilled meat plates and sharing platters made fresh every day. From beef & papa to family platters, we bring people together with authentic flavour, generous portions and affordable prices.</p>
+        <p>Our journey started in the heart of Durban CBD, bringing the rich tradition of township shisa nyama to the city. We believe that great food is about community, fire, and unforgettable taste. Every day, our grill masters hand-select premium cuts and marinate them with secret family recipes passed down through generations.</p>
+        <p>Located at the vibrant Workshop Durban CBD, we’ve become a home for everyone craving flame-grilled wors, succulent beef, and hearty pap. Whether you're here for a quick lunch or a weekend celebration, we guarantee a feast that honors the kasi spirit with a premium twist.</p>
+        <p><i class="fas fa-fire" style="color:#FF7B32;"></i> <strong>Open 09:00 – 20:00 (Daily) • Free delivery within 3km</strong></p>
+        <a href="#menu" class="btn btn-primary" style="padding: 12px 30px; margin-top: 1rem;">View Full Menu <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="about-image"></div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="fade-up">
+    <h2 style="font-size: 2rem;">Signature Flame Menu</h2>
+    <div class="menu-grid">
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/shisa-plate.jpg');"></div><div class="card-content"><div class="most-popular">🔥 MOST POPULAR</div><div class="card-title">SHISA PLATE</div><div class="price">R70</div><p>Soft pap, delicious grilled meat & homemade sauce.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/beef-papa.jpeg');"></div><div class="card-content"><div class="card-title">BEEF & PAPA</div><div class="price">R60</div><p>Tender beef, fresh pap & flavour-packed sides.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/plate-special.jpg');"></div><div class="card-content"><div class="most-popular">⭐ CHEF SPECIAL</div><div class="card-title">PLATE SPECIAL</div><div class="price">R80</div><p>Mixed meat: wors, beef & chakalaka.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/isithebe-platter.jpg');"></div><div class="card-content"><div class="card-title">ISITHEBE</div><div class="price">R300</div><p>Large sharing platter (feeds 4-6).</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/platter-for-2.jpeg');"></div><div class="card-content"><div class="card-title">PLATTER FOR 2</div><div class="price">R150</div><p>Tasty combo for two.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/platter-for-3.jpg');"></div><div class="card-content"><div class="card-title">PLATTER FOR 3</div><div class="price">R220</div><p>Balanced grilled meats & sides.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/family-platter.jpg');"></div><div class="card-content"><div class="most-popular">👪 FAMILY FEAST</div><div class="card-title">FAMILY PLATTER</div><div class="price">R400</div><p>Massive portions, multiple meat selections.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/wors-classic.jpg');"></div><div class="card-content"><div class="card-title">PLETI WORS (CLASSIC)</div><div class="price">R60</div><p>Juicy flame-grilled wors, pap & chakalaka.</p></div></div>
+      <div class="card"><div class="card-img" style="background-image: url('images/menu/wors-deluxe.jpg');"></div><div class="card-content"><div class="card-title">PLETI WORS (DELUXE)</div><div class="price">R70</div><p>Double wors + extra sauce & side salad.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Why Choose -->
+  <section class="fade-up">
+    <h2 style="font-size: 2rem;">The Kwamandla Standard</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.8rem;">
+      <div class="feature-item"><i class="fas fa-fire"></i><h3>Freshly Prepared</h3><p>Daily made for bold, smoky flavour.</p></div>
+      <div class="feature-item"><i class="fas fa-crown"></i><h3>Premium Quality Meat</h3><p>Only finest cuts, authentic taste.</p></div>
+      <div class="feature-item"><i class="fas fa-tag"></i><h3>Affordable Prices</h3><p>Big portions, unmatched value.</p></div>
+      <div class="feature-item"><i class="fab fa-whatsapp"></i><h3>Lightning Order</h3><p>WhatsApp & ready in minutes.</p></div>
+    </div>
+  </section>
+
+  <!-- Gallery: 10 images -->
+  <section id="gallery" class="fade-up">
+    <h2 style="font-size: 2rem;">Fresh Off The Grill</h2>
+    <div class="gallery-grid">
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-1.jpg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-2.jpeg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-3.jpg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-4.jpg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-5.jpg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-6.jpeg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-7.jpg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-8.jpeg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-9.jpg');"></div>
+      <div class="gallery-img" style="background-image: url('images/gallery/gallery-10.jpeg');"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials with 5-star ratings -->
+  <section class="fade-up">
+    <h2 style="font-size: 2rem;">What Our Community Says</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.8rem; margin-top: 1.8rem;">
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p style="font-style: italic; margin: 1rem 0;">“The best shisa nyama at Workshop! Meat is fire, wors is incredible. Real kasi vibes.”</p>
+        <strong>- Thabo D.</strong>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p style="font-style: italic; margin: 1rem 0;">“Deluxe pleti wors is a steal. Premium taste, huge portions and authentic flavour.”</p>
+        <strong>- Lerato M.</strong>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p style="font-style: italic; margin: 1rem 0;">“Kwamandla brings the heat. Family platter made our weekend unforgettable.”</p>
+        <strong>- Bongani N.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="fade-up">
+    <h2 style="font-size: 2rem;">Ready To Order?</h2>
+    <div class="contact-flex">
+      <div>
+        <p><i class="fas fa-store"></i> <strong>Workshop Durban CBD</strong><br> Durban, 4001</p>
+        <p><i class="fas fa-phone-alt"></i> <strong>Call:</strong> 076 504 9323 / <strong>WhatsApp:</strong> 27 76 504 9323</p>
+        <p><i class="fas fa-envelope"></i> sitholem679@gmail.com</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center;">
+          <a href="tel:0765049323" class="btn btn-primary" style="background:#222; border:1px solid #E35F21;"><i class="fas fa-phone"></i> CALL NOW</a>
+          <a href="https://wa.me/27765049323" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp"></i> WHATSAPP US</a>
+        </div>
+      </div>
+      <div class="hours-box">
+        <i class="fas fa-clock fa-2x" style="color:#FF8233;"></i>
+        <h3>Opening Hours</h3>
+        <p><strong>Monday – Sunday</strong><br>09:00 – 20:00</p>
+        <p><i class="fas fa-motorcycle"></i> Free delivery within 3km</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Premium Footer -->
+<footer class="premium-footer">
+  <div class="footer-flame"></div>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>KWAMANDLA SHISA NYAMA</h3>
+      <p style="margin: 8px 0;">🔥 Fire. Flavor. Kasi Premium.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-hours">
+      <p><i class="far fa-clock"></i> <strong>Daily Hours</strong><br>09:00 – 20:00</p>
+      <p><i class="fas fa-location-dot"></i> Workshop Durban CBD</p>
+    </div>
+    <div class="footer-contact">
+      <p><i class="fas fa-phone"></i> 076 504 9323</p>
+      <p><i class="fab fa-whatsapp"></i> +27 76 504 9323</p>
+      <p><i class="fas fa-envelope"></i> sitholem679@gmail.com</p>
+    </div>
+  </div>
+  <div class="copyright">
+    <p>designed by <a href="https://www.inkpiredigitaldesigns.co.za" target="_blank" style="color:#ff9f5b;">inkpiredigitaldesigns</a> • All Rights Reserved © 2026</p>
+  </div>
+</footer>
+
+<!-- WhatsApp button with "ORDER NOW" text -->
+<a href="https://wa.me/27765049323?text=Hi%20Kwamandla%2C%20I%20want%20to%20order%20the%20flame-grilled%20feast!" class="whatsapp-premium" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+  <span>ORDER NOW</span>
+</a>
+
+<script>
+  // fade observer
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('appear'); });
+  }, { threshold: 0.1 });
+  fadeElements.forEach(el => obs.observe(el));
+
+  // burger menu: open/close functionality
+  const burger = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const closeBtn = document.getElementById('closeMobile');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  if(burger) {
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileNav.classList.add('open');
+    });
+  }
+  if(closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+    });
+  }
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+    });
+  });
+  // close on outside click (optional)
+  document.addEventListener('click', function(event) {
+    if (mobileNav.classList.contains('open') && !mobileNav.contains(event.target) && !burger.contains(event.target)) {
+      mobileNav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
